@@ -1,0 +1,12 @@
+--Query 2 — Top 10 sản phẩm bán chạy
+SELECT TOP 10
+    b.EnglishProductName,
+    d.EnglishProductCategoryName,  -- join thêm DimProductCategory nếu cần
+    SUM(a.SalesAmount) AS TotalRevenue,
+    SUM(a.OrderQuantity) AS TotalQty
+FROM FactInternetSales a
+JOIN DimProduct b ON a.ProductKey = b.ProductKey
+JOIN DimProductSubcategory c ON b.ProductSubcategoryKey = c.ProductSubcategoryKey
+JOIN DimProductCategory d ON c.ProductCategoryKey = d.ProductCategoryKey
+GROUP BY b.EnglishProductName, d.EnglishProductCategoryName
+ORDER BY TotalRevenue DESC

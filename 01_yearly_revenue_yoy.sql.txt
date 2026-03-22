@@ -1,0 +1,19 @@
+--Query 1 — Doanh thu theo năm + YoY Growth
+WITH yearly AS (
+    SELECT 
+        d.CalendarYear,
+        SUM(f.SalesAmount) AS TotalRevenue
+    FROM FactInternetSales f
+    JOIN DimDate d ON f.OrderDateKey = d.DateKey
+    GROUP BY d.CalendarYear
+)
+SELECT 
+    CalendarYear,
+    TotalRevenue,
+    LAG(TotalRevenue) OVER (ORDER BY CalendarYear) AS PrevYearRevenue,
+    ROUND(
+        (TotalRevenue - LAG(TotalRevenue) OVER (ORDER BY CalendarYear)) 
+        / LAG(TotalRevenue) OVER (ORDER BY CalendarYear) * 100, 2
+    ) AS YoY_Growth_Pct
+FROM yearly
+ORDER BY CalendarYear

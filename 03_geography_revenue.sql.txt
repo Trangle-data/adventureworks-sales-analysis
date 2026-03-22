@@ -1,0 +1,11 @@
+--Query 3 — Doanh thu theo Geography
+SELECT 
+    g.EnglishCountryRegionName AS Country,
+    g.StateProvinceName,
+    SUM(f.SalesAmount) AS TotalRevenue,
+    COUNT(DISTINCT f.CustomerKey) AS UniqueCustomers
+FROM FactInternetSales f
+JOIN DimCustomer c ON f.CustomerKey = c.CustomerKey
+JOIN DimGeography g ON c.GeographyKey = g.GeographyKey
+GROUP BY g.EnglishCountryRegionName, g.StateProvinceName
+ORDER BY TotalRevenue DESC

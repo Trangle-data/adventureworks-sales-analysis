@@ -1,0 +1,10 @@
+--Query 4 — Doanh thu theo tháng (cho trend line)
+SELECT 
+    d.CalendarYear,
+    d.MonthNumberOfYear AS Month,
+    d.EnglishMonthName,
+    SUM(f.SalesAmount) AS MonthlyRevenue
+FROM FactInternetSales f
+JOIN DimDate d ON f.OrderDateKey = d.DateKey
+GROUP BY d.CalendarYear, d.MonthNumberOfYear, d.EnglishMonthName
+ORDER BY CalendarYear, Month
